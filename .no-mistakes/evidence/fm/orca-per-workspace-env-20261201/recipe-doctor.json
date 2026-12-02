@@ -1,0 +1,37 @@
+{
+  "recipeId": "multipass-ubuntu-lts",
+  "repoPath": "/Users/austinlakescapes/.no-mistakes/worktrees/90205a2052fe/01M8S93XCTJQTTXY8CEMBK9RN7",
+  "ok": true,
+  "checks": [
+    {
+      "id": "orca_yaml.parse",
+      "status": "pass",
+      "message": "orca.yaml parsed successfully."
+    },
+    {
+      "id": "recipe.exists",
+      "status": "pass",
+      "message": "Found recipe \"Multipass Ubuntu LTS\"."
+    },
+    {
+      "id": "recipe.create",
+      "status": "pass",
+      "message": "Command path exists: ./scripts/orca-vm/multipass-create.sh"
+    },
+    {
+      "id": "recipe.destroy",
+      "status": "pass",
+      "message": "Command path exists: ./scripts/orca-vm/multipass-destroy.sh"
+    },
+    {
+      "id": "recipe.suspend",
+      "status": "pass",
+      "message": "Command path exists: ./scripts/orca-vm/multipass-suspend.sh"
+    },
+    {
+      "id": "recipe.resume",
+      "status": "pass",
+      "message": "Command path exists: ./scripts/orca-vm/multipass-resume.sh"
+    }
+  ]
+}

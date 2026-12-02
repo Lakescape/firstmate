@@ -1,0 +1,37 @@
+== 1. setup.sh without ORCA_VM_SETUP (what orca scripts.setup runs in every workspace)
+exit=0
+
+== 2. git credential fill through real git + recipe helper, host github.com
+protocol=https
+host=github.com
+username=x-access-token
+password=<GH_TOKEN value redacted>
+exit=0
+
+== 3. adversarial: non-GitHub host must not receive the token
+error: unable to read askpass response from '/usr/bin/false'
+fatal: could not read Username for 'https://evil.example.com': terminal prompts disabled
+exit=128
+RESULT: token not offered
+
+== 4. adversarial: http (not https) github.com must not receive the token
+exit=128
+RESULT: token not offered
+
+== 5. helper file holds no secret; git config gets no secret
+0
+0
+
+== 6. lifecycle scripts on a host without multipass: clear refusal, no state written to repo
+-- multipass-create.sh
+exit=127
+-- multipass-suspend.sh
+exit=127
+-- multipass-resume.sh
+exit=127
+-- multipass-destroy.sh
+exit=127
+-- state files under XDG_STATE_HOME:
+(none)
+-- git status of worktree (must be clean):
+(end)
